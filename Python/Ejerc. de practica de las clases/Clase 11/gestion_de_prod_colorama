@@ -1,0 +1,73 @@
+from colorama import init, Fore, Back
+import datetime
+
+init(convert=True, autoreset=True)
+
+productos = []
+#creo las funciones
+def agregar():
+    """Pide un producto, lo agrega a la lista y devuelve el producto agregado."""
+    producto = input("\nProducto a agregar:\n").lower().strip()
+    fecha_compra = datetime.datetime.now()  
+    
+    if producto:
+       productos.append({"nombre": producto,"fecha_compra": fecha_compra})
+       print(f"Fecha y hora de compra: {fecha_compra}")
+    return producto
+    return None # Devuelve el producto que acabamos de agregar
+
+def listar():
+   """Devuelve la lista completa de productos."""
+   return productos
+
+def eliminar():
+    """
+    Busca un producto y lo elimina. 
+    Devuelve el producto eliminado si lo encuentra, o None si no existe.
+    """
+    prod_eliminar = input("\nProducto a eliminar:\n").lower().strip()
+    for prod in productos:
+        if prod["nombre"] == prod_eliminar:
+            productos.remove(prod)
+            return prod_eliminar  
+    return None  # None si no estaba en la lista
+    
+#menu de opciones 
+while True:
+    opciones = input ("\nA - Agregar\nL - Listar\nE - Eliminar\nS - Salir\n").upper()
+
+    match opciones:
+        case "A":
+            # Recibimos el valor que retorna la función agregar()
+            prod_agregado = agregar()
+            if prod_agregado:
+                print(Fore.MAGENTA + f"\n*¡'{prod_agregado.title()}'se ha agregado con éxito!*\n")
+            else:
+                print(Fore.RED + "\nNo se ingresó ningún producto válido.\n")
+                
+        case "L":
+            # Recibimos la lista que devuelve listar() y la recorremos afuera
+            lista_actual = listar()
+            print(Fore.YELLOW + "\n--- Lista de Productos ---")
+            if lista_actual:
+                for prod in lista_actual:
+                    fecha = prod["fecha_compra"].strftime("%d/%m/%Y %H:%M:%S")
+                    print(f"- {prod['nombre'].title()} | Fecha y hora: {fecha}")
+            else:
+                print(Back.WHITE + Fore.RED + "   La lista está vacía.   ")
+            print(Fore.YELLOW + "-" * 26)
+            
+        case "E":
+           # Recibimos el valor devuelto por eliminar() (puede ser el producto o None)
+            resultado_eliminacion = eliminar()
+            if resultado_eliminacion:
+                print(Fore.GREEN + f"\n'{resultado_eliminacion.title()}' se ha removido con éxito\n")
+            else:
+                print(Fore.RED + "\nEl producto no está en la lista o no se pudo eliminar\n")
+                
+        case "S":
+            print("\nHa salido del programa.")
+            break
+            
+        case _:
+            print(Fore.RED + "\nOpción no válida. Intente nuevamente.\n")
